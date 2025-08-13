@@ -2,8 +2,9 @@
 *.txt
 
 # Specific files to ignore
-report.txt
-logs.txt
-
+*.log                   
 # Ignore compiled Python files
 __pycache__/
+
+# Ignore configuration files
+config.ini

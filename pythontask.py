@@ -134,7 +134,7 @@ def linux_command_assistant(prompt):
 
 CONFIG = {
     "twilio": {
-        "account_sid": "AC06fc3dabb38d357fe8394580d02c97a9",
+        "account_sid": "",
         "auth_token": "8eff4772e706b20b0b6fed5ee94c7e46",
         "sms_number": "+17853678119"
     },
