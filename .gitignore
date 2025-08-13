@@ -1,0 +1,9 @@
+# Ignore all report files
+*.txt
+
+# Specific files to ignore
+report.txt
+logs.txt
+
+# Ignore compiled Python files
+__pycache__/

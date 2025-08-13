@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🛠 All-in-One Utility</title>
+  <link rel="icon" href="data:," />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css?v=5.3.0" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js?v=3.0.0"></script>
+  <style>
+    body {
+      background: linear-gradient(to right, #f8f9fa, #e9ecef);
+      font-family: 'Segoe UI', sans-serif;
+      text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+      -moz-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    .card {
+      margin-bottom: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.02);
+    }
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #343a40;
+      margin-bottom: 1rem;
+      text-align: match-parent;
+      -webkit-text-align: match-parent;
+    }
+    video, canvas {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .btn {
+      margin-top: 10px;
+    }
+    .form-control, textarea {
+      border-radius: 10px;
+    }
+    #output a {
+      color: #0d6efd;
+      text-decoration: underline;
+    }
+    .status {
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    .status.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .status.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    /* Print styles */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+    
+    /* AI Features Styles */
+    .draggable-ai-panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 350px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      cursor: move;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    
+    .draggable-ai-panel:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+    
+    .ai-panel-header {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 10px;
+    }
+    
+    .ai-input-section {
+      margin-bottom: 15px;
+    }
+    
+    .ai-response-box {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px 0;
+      min-height: 100px;
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .voice-button {
+      background: linear-gradient(45deg, #ff6b6b, #feca57);
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 10px auto;
+      display: block;
+    }
+    
+    .voice-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 5px 20px rgba(255,107,107,0.4);
+    }
+    
+    .voice-button.recording {
+      animation: pulse 1.5s infinite;
+      background: linear-gradient(45deg, #ff4757, #ff3838);
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    .ai-feature-tabs {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 15px;
+    }
+    
+    .ai-tab {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 12px;
+    }
+    
+    .ai-tab.active {
+      background: rgba(255,255,255,0.4);
+      transform: scale(1.05);
+    }
+    
+    .ai-tab-content {
+      display: none;
+    }
+    
+    .ai-tab-content.active {
+      display: block;
+    }
+    
+    .generated-image {
+      max-width: 100%;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+    
+    .ai-loading {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .ai-loading::after {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="container py-5">
+
+  <!-- Draggable AI Panel -->
+  <div class="draggable-ai-panel" id="aiPanel">
+    <div class="ai-panel-header">🤖 AI Assistant</div>
+    
+    <div class="ai-feature-tabs">
+      <button class="ai-tab active" onclick="switchAITab('chat')">Chat</button>
+      <button class="ai-tab" onclick="switchAITab('voice')">Voice</button>
+      <button class="ai-tab" onclick="switchAITab('image')">Image</button>
+    </div>
+    
+    <!-- Chat Tab -->
+    <div class="ai-tab-content active" id="chatTab">
+      <div class="ai-input-section">
+        <textarea id="aiPrompt" class="form-control mb-2" rows="3" placeholder="Ask AI anything..."></textarea>
+        <button class="btn btn-light w-100" onclick="sendToAI()">Send to AI</button>
+      </div>
+      <div class="ai-response-box" id="aiResponse">
+        Welcome! Ask me anything or use voice input.
+      </div>
+    </div>
+    
+    <!-- Voice Tab -->
+    <div class="ai-tab-content" id="voiceTab">
+      <div class="ai-input-section">
+        <p class="text-center mb-2">🎤 Click to speak</p>
+        <button class="voice-button" id="voiceButton" onclick="toggleVoiceRecording()">🎤</button>
+        <div id="voiceStatus" class="text-center mt-2">Ready to listen...</div>
+      </div>
+      <div class="ai-response-box" id="voiceResponse">
+        Voice responses will appear here...
+      </div>
+    </div>
+    
+    <!-- Image Tab -->
+    <div class="ai-tab-content" id="imageTab">
+      <div class="ai-input-section">
+        <textarea id="imagePrompt" class="form-control mb-2" rows="2" placeholder="Describe the image you want to generate..."></textarea>
+        <button class="btn btn-light w-100" onclick="generateImage()">Generate Image</button>
+      </div>
+      <div class="ai-response-box" id="imageResponse">
+        Generated images will appear here...
+      </div>
+    </div>
+  </div>
+
+  <h1 class="text-center mb-5 text-primary fw-bold">🛠 All-in-One Web Utility</h1>
+
+  <div class="row g-4">
+
+    <!-- WhatsApp -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="section-title">📩 Send WhatsApp Message</div>
+        <input class="form-control mb-3" type="tel" id="phoneNumber" placeholder="Phone Number (with country code)" value="+91">
+        <textarea id="t1" class="form-control" rows="3" placeholder="Type your message..."></textarea>
+        <button class="btn btn-success w-100" onclick="sendWhatsApp()">Send via WhatsApp</button>
+        <div id="d1" class="text-muted mt-2"></div>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="section-title">📍 Show My Location</div>
+        <button class="btn btn-primary w-100" onclick="getLocation()">Get My Location</button>
+        <div id="locationStatus" class="status d-none"></div>
+        <p id="output" class="mt-3"></p>
+      </div>
+    </div>
+
+    <!-- Grocery Stores -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="section-title">🛒 Nearby Grocery Stores</div>
+        <button class="btn btn-warning w-100" onclick="findGroceryStores()">Find Stores</button>
+        <div id="groceryStatus" class="status d-none"></div>
+      </div>
+    </div>
+
+    <!-- Route -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="section-title">🚗 Route Navigation</div>
+        <input class="form-control mb-3" type="text" id="startLocation" placeholder="Start Location" value="Mansarovar, Jaipur">
+        <input class="form-control mb-3" type="text" id="endLocation" placeholder="End Location" value="Sitapura, Jaipur">
+        <button class="btn btn-dark w-100" onclick="openGoogleMapsRoute()">View Directions</button>
+      </div>
+    </div>
+
+    <!-- Photo Capture -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="section-title">📸 Capture Photo</div>
+        <video id="video" autoplay muted></video>
+        <button class="btn btn-info w-100" onclick="takePhoto()">Take Photo</button>
+        <canvas id="canvas" class="d-none"></canvas>
+        <a id="downloadLink" class="btn btn-outline-secondary mt-2 w-100 d-none">Download Photo</a>
+        <div id="photoStatus" class="status d-none"></div>
+      </div>
+    </div>
+
+    <!-- Video Recorder -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="section-title">🎥 Record Video</div>
+        <video id="preview" autoplay muted></video>
+        <button class="btn btn-danger w-100 mt-2" onclick="startRecording()">Start Recording</button>
+        <button class="btn btn-secondary w-100 mt-2" onclick="stopRecording()">Stop Recording</button>
+        <video id="playback" class="mt-3" controls></video>
+        <div id="videoStatus" class="status d-none"></div>
+      </div>
+    </div>
+
+    <!-- Email Text -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="section-title">📧 Send Text Email</div>
+        <form id="text-email-form">
+          <input class="form-control mb-3" type="text" name="from_name" placeholder="Your Name" required>
+          <input class="form-control mb-3" type="email" name="reply_to" placeholder="Your Email" required>
+          <input class="form-control mb-3" type="email" name="to_email" placeholder="Receiver Email" required>
+          <input class="form-control mb-3" type="text" name="subject" placeholder="Email Subject" required>
+          <textarea class="form-control mb-3" name="message" placeholder="Your Message" rows="4" required></textarea>
+          <button class="btn btn-primary w-100" type="submit">Send Email</button>
+        </form>
+        <div id="textEmailStatus" class="status d-none"></div>
+      </div>
+    </div>
+
+    <!-- Email with Photo -->
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="section-title">📸 Capture Photo & Send Email</div>
+        <button class="btn btn-outline-info w-100" onclick="startCamera()">Open Camera</button>
+        <button class="btn btn-outline-success w-100 mt-2 d-none" id="snapBtn" onclick="takePhotoForEmail()">Take & Send</button>
+        <form id="email-form" class="d-none">
+          <input type="hidden" name="from_name" value="Webcam User">
+          <input type="hidden" name="reply_to" value="user@example.com">
+          <input class="form-control mb-3" type="email" name="to_email" placeholder="Receiver Email" required>
+          <input class="form-control mb-3" type="text" name="subject" placeholder="Email Subject" required>
+          <textarea class="form-control mb-3" name="message" placeholder="Your Message" rows="3" required></textarea>
+          <input type="hidden" name="photo_data" id="photoData">
+          <button class="btn btn-success w-100 mt-2" type="submit">Send Email with Photo</button>
+        </form>
+        <div id="photoEmailStatus" class="status d-none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    emailjs.init("NU7MYkaH5JkuyFqvx");
+
+    // WhatsApp
+    function sendWhatsApp() {
+      const message = document.getElementById("t1").value;
+      const phoneNumber = document.getElementById("phoneNumber").value;
+      
+      if (!message.trim()) {
+        showStatus("d1", "Please enter a message", "error");
+        return;
+      }
+      
+      if (!phoneNumber.trim()) {
+        showStatus("d1", "Please enter a phone number", "error");
+        return;
+      }
+      
+      const cleanPhone = phoneNumber.replace(/[^0-9+]/g, '');
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+      showStatus("d1", "Opening WhatsApp...", "success");
+      window.open(url);
+    }
+
+    // Location
+    function getLocation() {
+      const statusDiv = document.getElementById("locationStatus");
+      statusDiv.style.display = "block";
+      statusDiv.className = "status";
+      statusDiv.textContent = "Getting your location...";
+      
+      if (navigator.geolocation) {
+        // Try with high accuracy first, then fallback to low accuracy
+        const highAccuracyOptions = {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 30000
+        };
+        
+        const lowAccuracyOptions = {
+          enableHighAccuracy: false,
+          timeout: 20000,
+          maximumAge: 60000
+        };
+        
+        // Try high accuracy first
+        navigator.geolocation.getCurrentPosition(
+          showPosition, 
+          function(error) {
+            // If high accuracy fails, try low accuracy
+            if (error.code === error.POSITION_UNAVAILABLE) {
+              showStatus("locationStatus", "High accuracy location failed, trying low accuracy...", "success");
+              navigator.geolocation.getCurrentPosition(showPosition, showLocationError, lowAccuracyOptions);
+            } else {
+              showLocationError(error);
+            }
+          }, 
+          highAccuracyOptions
+        );
+      } else {
+        showStatus("locationStatus", "Geolocation not supported by this browser.", "error");
+      }
+    }
+
+    function showPosition(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const accuracy = position.coords.accuracy;
+      
+      document.getElementById("output").innerHTML = `
+        <strong>📍 Your Location:</strong><br>
+        Latitude: ${lat.toFixed(6)}<br>
+        Longitude: ${lon.toFixed(6)}<br>
+        Accuracy: ${accuracy} meters<br>
+        <a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" class="btn btn-sm btn-outline-primary mt-2">View on Google Maps</a>
+      `;
+      showStatus("locationStatus", "Location retrieved successfully!", "success");
+    }
+
+    function showLocationError(error) {
+      let errorMessage = "Location error: ";
+      switch(error.code) {
+        case error.PERMISSION_DENIED:
+          errorMessage = "📍 Location permission denied. Please allow location access in your browser settings and try again.";
+          break;
+        case error.POSITION_UNAVAILABLE:
+          errorMessage = "📍 Location unavailable. This could be due to:<br>" +
+                        "• GPS is turned off<br>" +
+                        "• Poor network connection<br>" +
+                        "• Location services disabled<br>" +
+                        "• Try moving to an open area with better signal<br><br>" +
+                        "<button class='btn btn-sm btn-outline-primary' onclick='getIPLocation()'>Try IP-based Location</button>";
+          break;
+        case error.TIMEOUT:
+          errorMessage = "📍 Location request timed out. Please try again in a few seconds.";
+          break;
+        default:
+          errorMessage = "📍 Location error occurred. Please try again.";
+      }
+      showStatus("locationStatus", errorMessage, "error");
+    }
+
+    // IP-based location fallback
+    function getIPLocation() {
+      showStatus("locationStatus", "Getting approximate location from IP address...", "success");
+      
+      fetch('https://ipapi.co/json/')
+        .then(response => response.json())
+        .then(data => {
+          const lat = data.latitude;
+          const lon = data.longitude;
+          const city = data.city;
+          const country = data.country_name;
+          
+          document.getElementById("output").innerHTML = `
+            <strong>📍 Approximate Location (IP-based):</strong><br>
+            City: ${city}, ${country}<br>
+            Latitude: ${lat}<br>
+            Longitude: ${lon}<br>
+            <small class="text-muted">Note: This is approximate location based on IP address</small><br>
+            <a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" class="btn btn-sm btn-outline-primary mt-2">View on Google Maps</a>
+          `;
+          showStatus("locationStatus", "Approximate location retrieved successfully!", "success");
+        })
+        .catch(error => {
+          showStatus("locationStatus", "Could not get IP-based location. Please check your internet connection.", "error");
+        });
+    }
+
+    // Grocery
+    function findGroceryStores() {
+      const statusDiv = document.getElementById("groceryStatus");
+      statusDiv.style.display = "block";
+      statusDiv.className = "status";
+      statusDiv.textContent = "Finding nearby grocery stores...";
+      
+      const highAccuracyOptions = {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 30000
+      };
+      
+      const lowAccuracyOptions = {
+        enableHighAccuracy: false,
+        timeout: 20000,
+        maximumAge: 60000
+      };
+      
+      navigator.geolocation.getCurrentPosition(function(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        const url = `https://www.google.com/maps/search/grocery+store/@${lat},${lon},15z`;
+        window.open(url, "_blank");
+        showStatus("groceryStatus", "Opening Google Maps with nearby grocery stores!", "success");
+      }, function(error) {
+        // If high accuracy fails, try low accuracy
+        if (error.code === error.POSITION_UNAVAILABLE) {
+          showStatus("groceryStatus", "High accuracy failed, trying low accuracy...", "success");
+          navigator.geolocation.getCurrentPosition(function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+            const url = `https://www.google.com/maps/search/grocery+store/@${lat},${lon},15z`;
+            window.open(url, "_blank");
+            showStatus("groceryStatus", "Opening Google Maps with nearby grocery stores!", "success");
+          }, function(lowAccuracyError) {
+            let errorMessage = "📍 Location unavailable. This could be due to:<br>" +
+                              "• GPS is turned off<br>" +
+                              "• Poor network connection<br>" +
+                              "• Location services disabled<br>" +
+                              "• Try moving to an open area with better signal";
+            showStatus("groceryStatus", errorMessage, "error");
+          }, lowAccuracyOptions);
+        } else {
+          let errorMessage = "Error getting location: ";
+          switch(error.code) {
+            case error.PERMISSION_DENIED:
+              errorMessage = "📍 Location permission denied. Please allow location access and try again.";
+              break;
+            case error.TIMEOUT:
+              errorMessage = "📍 Location request timed out. Please try again.";
+              break;
+            default:
+              errorMessage = "📍 Location error occurred. Please try again.";
+          }
+          showStatus("groceryStatus", errorMessage, "error");
+        }
+      }, highAccuracyOptions);
+    }
+
+    // Route
+    function openGoogleMapsRoute() {
+      const startLocation = document.getElementById("startLocation").value;
+      const endLocation = document.getElementById("endLocation").value;
+      
+      if (!startLocation.trim() || !endLocation.trim()) {
+        alert("Please enter both start and end locations");
+        return;
+      }
+      
+      const url = `https://www.google.com/maps/dir/${encodeURIComponent(startLocation)}/${encodeURIComponent(endLocation)}`;
+      window.open(url, "_blank");
+    }
+
+    // Camera Init
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const downloadLink = document.getElementById('downloadLink');
+    
+    // Initialize camera on page load
+    navigator.mediaDevices.getUserMedia({ 
+      video: { 
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      } 
+    })
+      .then(stream => {
+        video.srcObject = stream;
+      })
+      .catch(error => {
+        console.log("Camera access denied or not available on page load");
+      });
+
+    function takePhoto() {
+      if (!video.srcObject) {
+        showStatus("photoStatus", "Camera not available. Please allow camera access.", "error");
+        return;
+      }
+      
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      
+      const imageDataURL = canvas.toDataURL('image/png');
+      downloadLink.href = imageDataURL;
+      downloadLink.download = `photo_${new Date().getTime()}.png`;
+      downloadLink.style.display = 'block';
+      downloadLink.textContent = 'Download Photo';
+      
+      showStatus("photoStatus", "Photo captured successfully! Click download to save.", "success");
+    }
+
+    // Video Recording
+    let mediaRecorder, recordedChunks = [], recordingStream;
+    
+    async function startRecording() {
+      try {
+        showStatus("videoStatus", "Requesting camera and microphone permissions...", "success");
+        
+        recordingStream = await navigator.mediaDevices.getUserMedia({ 
+          video: { 
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          }, 
+          audio: true 
+        });
+        
+        document.getElementById('preview').srcObject = recordingStream;
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(recordingStream);
+        
+        mediaRecorder.ondataavailable = e => { 
+          if (e.data.size > 0) recordedChunks.push(e.data); 
+        };
+        
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          const videoURL = URL.createObjectURL(blob);
+          document.getElementById('playback').src = videoURL;
+          
+          // Auto download
+          const a = document.createElement('a');
+          a.href = videoURL;
+          a.download = `video_${new Date().getTime()}.webm`;
+          a.click();
+          
+          recordingStream.getTracks().forEach(track => track.stop());
+          showStatus("videoStatus", "Video recorded and downloaded successfully!", "success");
+        };
+        
+        mediaRecorder.start();
+        showStatus("videoStatus", "Recording started... Click 'Stop Recording' when done.", "success");
+      } catch (error) {
+        let errorMessage = "🎥 Recording error: ";
+        if (error.name === 'NotAllowedError') {
+          errorMessage = "🎥 Camera/microphone permission denied. Please allow camera and microphone access in your browser settings and try again.";
+        } else if (error.name === 'NotFoundError') {
+          errorMessage = "🎥 Camera or microphone not found. Please check your device has a camera and microphone.";
+        } else if (error.name === 'NotReadableError') {
+          errorMessage = "🎥 Camera or microphone is already in use by another application.";
+        } else {
+          errorMessage += error.message;
+        }
+        showStatus("videoStatus", errorMessage, "error");
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      } else {
+        showStatus("videoStatus", "No recording in progress.", "error");
+      }
+    }
+
+    // Email Form - Text
+    document.getElementById('text-email-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const statusDiv = document.getElementById("textEmailStatus");
+      statusDiv.style.display = "block";
+      statusDiv.className = "status";
+      statusDiv.textContent = "Sending email...";
+      
+      emailjs.sendForm('service_6te0o0e', 'template_dmdllxd', this)
+        .then(() => {
+          showStatus("textEmailStatus", "✅ Text email sent successfully!", "success");
+          this.reset();
+        })
+        .catch(error => {
+          showStatus("textEmailStatus", "❌ Send error: " + error, "error");
+        });
+    });
+
+    // Email with Photo
+    const form = document.getElementById('email-form');
+    const snapBtn = document.getElementById('snapBtn');
+    const photoDataInput = document.getElementById('photoData');
+
+    function startCamera() {
+      showStatus("photoEmailStatus", "Requesting camera permission...", "success");
+      
+      navigator.mediaDevices.getUserMedia({ 
+        video: { 
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        } 
+      }).then(s => {
+        recordingStream = s;
+        video.srcObject = recordingStream;
+        snapBtn.classList.remove('d-none');
+        showStatus("photoEmailStatus", "Camera opened! Click 'Take & Send' to capture photo.", "success");
+      }).catch(error => {
+        let errorMessage = "📸 Camera error: ";
+        if (error.name === 'NotAllowedError') {
+          errorMessage = "📸 Camera permission denied. Please allow camera access in your browser settings and try again.";
+        } else if (error.name === 'NotFoundError') {
+          errorMessage = "📸 Camera not found. Please check your device has a camera.";
+        } else if (error.name === 'NotReadableError') {
+          errorMessage = "📸 Camera is already in use by another application.";
+        } else {
+          errorMessage += error.message;
+        }
+        showStatus("photoEmailStatus", errorMessage, "error");
+      });
+    }
+
+    function takePhotoForEmail() {
+      if (!video.srcObject) {
+        showStatus("photoEmailStatus", "Camera not available. Please open camera first.", "error");
+        return;
+      }
+      
+      // Resize canvas to smaller dimensions to reduce file size
+      const maxWidth = 800;
+      const maxHeight = 600;
+      let { width, height } = video;
+      
+      if (width > maxWidth || height > maxHeight) {
+        const ratio = Math.min(maxWidth / width, maxHeight / height);
+        width = width * ratio;
+        height = height * ratio;
+      }
+      
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, width, height);
+      
+      // Compress the image to reduce size
+      let compressedPhotoData = canvas.toDataURL('image/jpeg', 0.5); // JPEG with 50% quality
+      
+      // If still too large, compress more
+      if (compressedPhotoData.length > 500000) { // If larger than ~500KB
+        compressedPhotoData = canvas.toDataURL('image/jpeg', 0.3); // Further compress to 30% quality
+      }
+      
+      photoDataInput.value = compressedPhotoData;
+      
+      recordingStream.getTracks().forEach(track => track.stop());
+      snapBtn.classList.add('d-none');
+      form.classList.remove('d-none');
+      
+      showStatus("photoEmailStatus", "Photo captured! Fill in the details and send email.", "success");
+    }
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const statusDiv = document.getElementById("photoEmailStatus");
+      statusDiv.style.display = "block";
+      statusDiv.className = "status";
+      statusDiv.textContent = "Sending email with photo...";
+      
+      emailjs.sendForm('service_6te0o0e', 'template_dmdllxd', this)
+        .then(() => {
+          showStatus("photoEmailStatus", "✅ Photo email sent successfully!", "success");
+          this.reset();
+          form.classList.add('d-none');
+        })
+        .catch(error => {
+          showStatus("photoEmailStatus", "❌ Send error: " + error, "error");
+        });
+    });
+
+    // Utility function to show status messages
+    function showStatus(elementId, message, type) {
+      const element = document.getElementById(elementId);
+      if (element) {
+        element.style.display = "block";
+        element.className = `status ${type}`;
+        element.textContent = message;
+        
+        // Auto-hide success messages after 5 seconds
+        if (type === "success") {
+          setTimeout(() => {
+            element.style.display = "none";
+          }, 5000);
+        }
+      }
+    }
+
+    // AI Configuration
+    const OPENROUTER_API_KEY = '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';
+    const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+    const MODEL_NAME = 'openai/gpt-4o';
+
+    // AI Drag and Drop Functionality
+    let isDragging = false;
+    let currentX;
+    let currentY;
+    let initialX;
+    let initialY;
+    let xOffset = 0;
+    let yOffset = 0;
+
+    function initializeDragAndDrop() {
+      const aiPanel = document.getElementById('aiPanel');
+      
+      aiPanel.addEventListener('mousedown', dragStart, false);
+      document.addEventListener('mousemove', dragMove, false);
+      document.addEventListener('mouseup', dragEnd, false);
+    }
+
+    function dragStart(e) {
+      if (e.target.tagName === 'BUTTON' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') {
+        return;
+      }
+      
+      initialX = e.clientX - xOffset;
+      initialY = e.clientY - yOffset;
+
+      if (e.target === document.getElementById('aiPanel') || e.target.closest('#aiPanel')) {
+        isDragging = true;
+      }
+    }
+
+    function dragMove(e) {
+      if (isDragging) {
+        e.preventDefault();
+        currentX = e.clientX - initialX;
+        currentY = e.clientY - initialY;
+
+        xOffset = currentX;
+        yOffset = currentY;
+
+        const aiPanel = document.getElementById('aiPanel');
+        aiPanel.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      }
+    }
+
+    function dragEnd(e) {
+      initialX = currentX;
+      initialY = currentY;
+      isDragging = false;
+    }
+
+    // AI Tab Switching
+    function switchAITab(tabName) {
+      // Remove active class from all tabs
+      document.querySelectorAll('.ai-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.ai-tab-content').forEach(content => content.classList.remove('active'));
+      
+      // Add active class to selected tab
+      event.target.classList.add('active');
+      document.getElementById(tabName + 'Tab').classList.add('active');
+    }
+
+    // AI Chat Functionality
+    async function sendToAI() {
+      const prompt = document.getElementById('aiPrompt').value;
+      if (!prompt.trim()) {
+        showAIResponse('aiResponse', 'Please enter a message first.');
+        return;
+      }
+
+      showAILoading('aiResponse');
+
+      try {
+        const response = await callOpenRouterAPI(prompt);
+        showAIResponse('aiResponse', response);
+        document.getElementById('aiPrompt').value = '';
+      } catch (error) {
+        showAIResponse('aiResponse', `Error: ${error.message}`);
+      }
+    }
+
+    // Voice Recognition Functionality
+    let recognition;
+    let isRecording = false;
+
+    function initializeVoiceRecognition() {
+      if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'en-US';
+
+        recognition.onstart = function() {
+          isRecording = true;
+          document.getElementById('voiceButton').classList.add('recording');
+          document.getElementById('voiceStatus').textContent = 'Listening... Speak now!';
+        };
+
+        recognition.onresult = function(event) {
+          const transcript = event.results[0][0].transcript;
+          document.getElementById('voiceStatus').textContent = `You said: "${transcript}"`;
+          
+          // Send transcribed text to AI
+          callOpenRouterAPI(transcript).then(response => {
+            showAIResponse('voiceResponse', `You: ${transcript}\n\nAI: ${response}`);
+            speakText(response);
+          }).catch(error => {
+            showAIResponse('voiceResponse', `Error: ${error.message}`);
+          });
+        };
+
+        recognition.onerror = function(event) {
+          document.getElementById('voiceStatus').textContent = `Voice recognition error: ${event.error}`;
+          isRecording = false;
+          document.getElementById('voiceButton').classList.remove('recording');
+        };
+
+        recognition.onend = function() {
+          isRecording = false;
+          document.getElementById('voiceButton').classList.remove('recording');
+          if (document.getElementById('voiceStatus').textContent === 'Listening... Speak now!') {
+            document.getElementById('voiceStatus').textContent = 'Ready to listen...';
+          }
+        };
+      } else {
+        document.getElementById('voiceStatus').textContent = 'Voice recognition not supported in this browser.';
+      }
+    }
+
+    function toggleVoiceRecording() {
+      if (!recognition) {
+        document.getElementById('voiceStatus').textContent = 'Voice recognition not available.';
+        return;
+      }
+
+      if (isRecording) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    }
+
+    // Text-to-Speech
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.8;
+        utterance.pitch = 1;
+        utterance.volume = 0.8;
+        speechSynthesis.speak(utterance);
+      }
+    }
+
+    // Image Generation (Mock implementation - real implementation would need image generation service)
+    async function generateImage() {
+      const prompt = document.getElementById('imagePrompt').value;
+      if (!prompt.trim()) {
+        showAIResponse('imageResponse', 'Please enter an image description first.');
+        return;
+      }
+
+      showAILoading('imageResponse');
+
+      // Since Google Gemini Pro doesn't generate images, we'll show a placeholder response
+      // In a real implementation, you'd use Google's Imagen or another image generation service
+      try {
+        const imageDescription = await callOpenRouterAPI(`Create a detailed description for generating an image with this prompt: "${prompt}". Make it artistic and detailed.`);
+        
+        showAIResponse('imageResponse', `
+          <div class="text-center">
+            <p><strong>Image Generation Request:</strong> ${prompt}</p>
+            <p><strong>AI Enhanced Description:</strong></p>
+            <p>${imageDescription}</p>
+            <div class="alert alert-info mt-3">
+              📝 <strong>Note:</strong> This is a demo implementation. To generate actual images, you would need to integrate with:
+              <ul class="mt-2 text-start">
+                <li>Google's Imagen API</li>
+                <li>OpenAI's DALL-E</li>
+                <li>Stability AI's Stable Diffusion</li>
+                <li>Midjourney API</li>
+              </ul>
+              <p class="mt-2">The AI has enhanced your prompt above for better image generation results.</p>
+            </div>
+          </div>
+        `);
+        
+        document.getElementById('imagePrompt').value = '';
+      } catch (error) {
+        showAIResponse('imageResponse', `Error: ${error.message}`);
+      }
+    }
+
+    // OpenRouter API Call
+    async function callOpenRouterAPI(prompt) {
+      const requestBody = {
+        model: MODEL_NAME,
+        messages: [{
+          role: "user",
+          content: prompt
+        }],
+        max_tokens: 1000,
+        temperature: 0.7
+      };
+
+      const response = await fetch(OPENROUTER_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
+          'HTTP-Referer': window.location.href,
+          'X-Title': 'All-in-One Utility AI Assistant'
+        },
+        body: JSON.stringify(requestBody)
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      if (data.choices && data.choices[0] && data.choices[0].message) {
+        return data.choices[0].message.content;
+      } else {
+        throw new Error('Invalid response from OpenRouter API');
+      }
+    }
+
+    // Utility Functions
+    function showAILoading(elementId) {
+      const element = document.getElementById(elementId);
+      element.innerHTML = '<div class="ai-loading">Processing...</div>';
+    }
+
+    function showAIResponse(elementId, response) {
+      const element = document.getElementById(elementId);
+      element.innerHTML = response;
+      element.scrollTop = element.scrollHeight;
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log("🛠 All-in-One Utility loaded successfully!");
+      initializeDragAndDrop();
+      initializeVoiceRecognition();
+    });
+  </script>
+
+</body>
+</html>
